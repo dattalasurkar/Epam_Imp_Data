@@ -1,0 +1,12 @@
+
+MFC Important Concepts
+
+1. Model Dialog
+
+	- This is the dialog on the top, we can't edit below this dialog
+	
+2. Modeless Dialog
+	
+	- We can edit the content below this dialog
+	
+	

@@ -1,0 +1,92 @@
+
+# Front-End Web Development with .NET
+
+1) What is Blazor?
+
+Blazor is a modern front-end web framework based on HTML, CSS, and C# that helps you build web apps faster. With Blazor, build web apps using reusable components that can be run from both the client and the server so that you can deliver great web experiences.
+
+2) Build and run your first Blazor web app
+
+Download the .NET SDK, Visual Studio Code, and C# Dev Kit
+
+3) Introducing Blazor components
+
+@{
+	// contains c# code
+}
+
+4) Pages, routing, and layouts 
+
+- add another routes
+
+@page "/counter/{InitialCount:int?}"
+@page "/counter2"
+
+
+- this method gets call when component is created 
+
+	protected override void OnInitialized()
+    {
+	}
+	
+- where routing happen in blazor application
+
+router component : Routes.razor file
+
+root component of blazor app : App.razor
+
+- layouts for the page styling 
+
+@layout Layout.MainLayout			// if we want to use custom layout for the page
+
+5) Blazor web app project structure
+
+BlazorApp1.csproj			// project file
+
+Create builder and run it 
+
+_imports.razor				// file to add the import modules
+
+Error.razor					// file to display the error
+
+
+6) Handling UI events in Blazor web apps
+
+- handling UI events
+- raise events from your own components
+- pass child content to component and render it
+- handle additional attributes
+
+7) Data binding in Blazor web apps
+
+// created a todo page
+
+8) Blazor component render modes
+
+- static rendering			// use when not need to handle UI events
+- streaming rendering		// for async action
+- Interactive rendering
+
+@rendermode InteractiveServer
+
+modes : web sockets, web assembly or both
+
+* create new project that enables web assembly
+dotnet new blazor -int Auto -o BlazorApp2
+
+
+to open project : code .\BlazorApp2\ 
+
+* create the whole interactive project
+dotnet new blazor -int Auto -ai -o BlazorApp3
+
+9) Work with data in Blazor
+
+- create new app in visual studio
+- add new scaffolded items
+- to create the db : apply migration
+	Add-Migration Movies
+	Update-Database
+	
+	* quickgrid information website
+	https://ak.ms/blazor/quickgrid

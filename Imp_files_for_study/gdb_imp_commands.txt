@@ -1,0 +1,98 @@
+
+1. Starting and Exiting
+
+gdb <program>
+gdb --args <program> <args>
+quit or q
+2. Running the Program
+
+run or r
+start
+kill
+
+3. Breakpoints
+
+break <location> or b <location>
+tbreak <location>
+info breakpoints or info b
+delete <number> or d <number>
+disable <number>
+enable <number>
+
+4. Stepping Through Code
+
+next or n
+step or s
+finish
+continue or c
+until <line>
+jump <line>
+
+5. Inspecting Variables
+
+print <variable> or p <variable>
+p/x <variable>
+p/a <variable>
+display <variable>
+undisplay <number>
+info locals
+whatis <variable>
+set <variable>=<value>
+
+6. Threads and Processes
+
+info threads
+thread <number>
+set scheduler-locking on
+
+7. Stack and Backtrace
+
+backtrace or bt
+bt full
+frame <number>
+up
+down
+
+8. Memory Inspection
+
+x/<format> <address>
+x/<count><format> <address>
+
+9. Signals
+
+handle <signal>
+
+10. Debugging Core Dumps
+
+gdb <program> <core-dump>
+
+11. Examining Source Code
+
+list or l
+list <line>
+list <file>:<line>
+info source
+
+12. Watchpoints
+
+watch <variable>
+rwatch <variable>
+awatch <variable>
+
+13. Logging and Scripting
+
+set logging on
+set logging file <filename>
+source <script-file>
+
+14. Miscellaneous
+
+info functions
+info variables
+info registers
+info sharedlibrary
+
+15. Help
+
+help
+help <command>

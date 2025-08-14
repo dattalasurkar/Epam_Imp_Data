@@ -1,0 +1,46 @@
+CMake Tutorual 
+
+video link : https://www.youtube.com/watch?v=mKZ-i-UfGgQ
+
+https://codevion.github.io/#!cpp/cmake.md
+
+1. Create CMakeLists.txt file
+
+2. execute command from the directory where above file is present
+
+cmake .
+
+- this create the cmake build files
+
+3. make - to execute the program
+
+hello - execute the program
+
+
+
+4. Basic CMakeLists.txt file 
+
+-------------------------------------------------------------------------------------------
+# Minimum required CMake version
+cmake_minimum_required(VERSION 3.10)
+
+# Project name and programming language
+project(MyCppProject LANGUAGES CXX)
+
+# Set C++ standard (e.g., C++17)
+set(CMAKE_CXX_STANDARD 17)
+set(CMAKE_CXX_STANDARD_REQUIRED ON)
+set(CMAKE_CXX_EXTENSIONS OFF)
+
+# Add the executable (list source files or use a file list)
+add_executable(MyExecutable
+    src/main.cpp
+    src/helper.cpp
+)
+
+# Add include directories (e.g., for your project headers)
+target_include_directories(MyExecutable PUBLIC include)
+
+# Link any required libraries (optional)
+# target_link_libraries(MyExecutable SomeLibrary)
+-------------------------------------------------------------------------------------------

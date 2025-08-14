@@ -1,0 +1,140 @@
+
+ # Django Essential Training (2021)
+ 
+1. virtual env name : myenv
+
+2. commands
+
+// create virtual env
+python -m venv <env_name>
+
+// activate the env
+myenv\Scripts\activate
+
+// create django project
+django-admin startproject project_name .
+django-admin startapp app_name
+
+
+// to start the server
+python manage.py runserver
+
+3. Migration Files 
+
+// what kind of changes a database needs to perform.
+
+command : migrate
+// this will actually change the database
+
+// create a superuser
+python manage.py createsuperuser
+
+user : admin
+pass : admin
+
+4. Introduction to Django ORMs (Object relational mapping system)
+
+//handle db communications and changes
+
+Classes -> Make Migrations -> Migrate -> Database
+
+5. Creating your first model
+
+// 
+python manage.py makemigrations
+
+//
+python manage.py migrate
+
+//django shell for creating and querying database
+python manage.py shell
+
+
+//create and check notes in database
+
+"""
+
+>>> from notes.models import Notes
+>>> mynote = Notes.objects.get(pk='1')
+>>> mynote.title
+'My First Note'
+>>> mynote.text 
+'Django is amazing!'
+>>> Notes.objects.all()
+<QuerySet [<Notes: Notes object (1)>]>
+>>> new_note = Notes.objects.create(title="A second note", text="This is second note")
+>>> Notes.objects.all()
+<QuerySet [<Notes: Notes object (1)>, <Notes: Notes object (2)>]>
+>>> Notes.objects.filter(title__startswith='my')
+<QuerySet [<Notes: Notes object (1)>]>
+>>> Notes.objects.filter(text__icontains="django")
+<QuerySet [<Notes: Notes object (1)>]>
+>>> Notes.objects.exclude(text__icontains="django")
+<QuerySet [<Notes: Notes object (2)>]>
+>>> Notes.objects.filter(text__icontains="django").exclude(title__icontains='Django')
+<QuerySet [<Notes: Notes object (1)>]>
+>>>
+
+"""
+
+4 . Building Dyanmic WebPages
+
+a) Creating a dynamic template
+
+b) Class based views
+
+ListView query for the notes in database
+
+5. Building a robust Front End in Django
+
+a) static files in django
+
+b) how to setup base html for every django template
+
+
+
+6. Django Forms : Validation Shouldn't be hard
+
+a) Cretea a webpage
+
+b) security in posts
+
+	csrf token - Cross-Site Request Forgery
+	
+c) Django forms: Powerful validation with minimal work
+
+
+7. Working with existing database
+
+a) U in CRUD : Updating data
+
+
+8. Django to store and display user specific data
+
+a) Foreign Key : How models relate to each other
+	
+	
+b) Displaying only the logged user data
+
+
+------------------------------------------------
+
+* deleted this method to remove validation
+
+
+    def clean_title(self):
+        title = self.cleaned_data['title']
+        if self.instance.pk is None and 'Django' not in title:
+            raise ValidationError("We only accept notes with Django!")
+        return title
+------------------------------------------------
+
+
+*Documentation website
+ccbv.co.uk
+
+10. Login logout and signup are simple
+
+b) Adding a signup page
+
+* www.djangoproject.com

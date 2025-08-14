@@ -1,0 +1,259 @@
+
+#Perl 5 Essential Training
+
+# perldoc.perl.org			//documentation
+# perl.bw.org				// course content
+
+1) Types of Variables :
+
+Summary Table of Main Variable Types:
+Variable Type	Symbol	Description	Example Syntax
+Scalar	$	Single value	my $x = 10;
+Array	@	Ordered list of scalars	my @arr = (1, 2, 3);
+Hash	%	Key-value pairs	my %hash = ("a" => 1);
+
+
+2) File operations 
+
+open(my $fh, "<", "file.txt") or die "Cannot open file: $!";
+while (my $line = <$fh>) {
+    print $line;
+}
+close($fh);
+
+# using IO::File
+
+use IO::File;
+
+my $file = "example.txt";
+my $line_count = IO::File->new($file, "r")->getlines;
+print scalar @$line_count . " lines.\n";
+
+3) Functions
+
+- starts with sub keyword
+- shift uses to send the parameter to function
+
+sub main
+{
+	my $filename = shift || "file1.txt";
+	my $count = countLines($filename);
+}
+sub countLines
+{
+	my $filename = shift;
+}
+
+4) using perldoc
+
+perldoc IO::File
+
+perldoc -f print
+
+4) Arrays and Lists
+
+@array = ("apple", "banana", "cherry");
+
+print $array[0];  # Prints "apple"
+
+----------------------
+@numbers = (1, 2, 3, 4);
+$n = @numbers;  # In scalar context, returns the size of the array (4)
+
+----------------------
+Special Array Functions
+push: Add elements to the end of an array.
+pop: Remove the last element of an array.
+shift: Remove the first element of an array.
+unshift: Add elements to the beginning of an array.
+splice: Add/remove elements at specific positions.
+
+----------------------
+
+qw stands for Quoted Words.
+
+@array = qw(apple banana cherry);
+
+5) slices of arrays
+
+@numbers = (10, 20, 30, 40, 50);
+@subset = @numbers[2, 4];  # Output: 30 50
+
+@subset = @numbers[2..4];
+
+6) Hashes or associative arrays
+
+
+# Creating a hash
+%fruit_colors = (
+    "apple"  => "red",
+    "banana" => "yellow",
+    "grape"  => "purple",
+);
+
+# Accessing values
+print $fruit_colors{"apple"};  # Output: red
+
+delete $hash{"key_to_remove"};  # Removes the key and its value
+
+%hash = ("apple" => "red", "banana" => "yellow");
+foreach my $key (keys %hash) {
+    print "$key\n";  # Prints: apple, banana
+}
+
+7) Constants
+
+use constant PI => 3.14159;
+PI = 3;  # Error: Modification of a read-only value attempted
+
+sub PI { 3.14159 }
+
+8) The if statement
+
+my $x = 1;
+say 'true' if ($x==1);
+
+//elsif
+
+9) Switch statement
+
+// use %hash for this functionality
+
+10) While loop
+
+say shift @array while @array;
+
+11) foreach
+
+my @fruits = ("apple", "banana", "cherry");
+foreach my $fruit (@fruits) {
+    print "$fruit\n";
+}
+
+say foreach @fruits;
+
+12) Loop control statement
+
+next -> skip below line if condition is true
+last -> terminates the loop
+
+13) List and Arrays
+
+print (1, 2, 3);       # Prints: 123	//immutable
+my @numbers = (1, 2, 3);  # Assigns a list to an array		// mutable.
+
+14) autoflush variable 
+
+Purpose: $| controls whether the output buffer is flushed after each write or print operation.
+$| = 0: Buffering is enabled (default behavior).
+$| = 1: Buffering is disabled (autoflush is enabled).
+
+
+my $num = <STDIN> 		// get the std input
+
+15) other special variable
+
+%ENV 			// get env variables
+
+$0 				// get current file path
+
+$^0				// OS name
+
+$^Variable		// perl version
+
+16) Relational Operators
+
+
+* for string comparision
+
+eq, ne, lt, le, gt, ge
+
+17) File Test operators
+
+-e	//exist
+-r	//redable
+-w	//writable
+-z	//file of 0 length
+-d	//directory
+
+18) Quote operators
+
+q
+qq
+qw
+
+
+19) Regular Expression
+
+# check this again ( so much stuff )
+
+20) Static Variables
+
+use feature 'state';
+state $n = 10;		//now it's static
+
+21) predefined function
+
+use subs qw( func );
+
+22) Array references
+
+my @array = qw( one two three four);
+my $ref = \@array;
+say foreach @{$ref};
+
+ref($ref)		//gives the data type
+
+
+23) Hash References
+my $ref = \%hash
+
+24) Function References 
+
+# Reference to a named subroutine
+sub greet {
+    my $name = shift;
+    print "Hello, $name!\n";
+}
+
+my $greet_ref = \&greet;
+&$greet_ref("Alice");  # Prints "Hello, Alice!"
+
+
+25) File I/O
+
+# Open a file in append mode
+open(my $fh, '>>', 'file.txt') or die "Cannot open file: $!";
+
+# Append to the file
+print $fh "Appending a new line.\n";
+
+# Close the file
+close($fh);
+
+26) OO Interface for files
+
+
+use IO::File;
+
+# Create a new IO::File object and open a file for writing
+my $fh = IO::File->new('> file.txt') or die "Cannot open file: $!";
+
+# Write to the file
+print $fh "Hello, World!\n";
+print $fh "This is written using IO::File.\n";
+
+# Close the filehandle
+$fh->close();
+
+27) Working with binary files
+
+$file1->binmode;
+
+28)Numeric Functions
+
+29)List and array function
+
+30) Perl's object module
+
+31) Carp for error messages

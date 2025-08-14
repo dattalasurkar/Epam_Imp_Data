@@ -1,0 +1,27 @@
+
+# Learinng C#
+
+ide2.codingame.com
+
+
+1. Create new project
+
+create the project directory and run the command
+#dotnet new console
+
+
+
+run program
+#dotnet run
+
+Writing comments using XML tags
+a) need to modify the .csproj file
+
+to generate documentation
+dotnet build
+
+string interpolation
+$ - use this sign
+
+
+Defining Properties

@@ -1,0 +1,172 @@
+# Date : 15/05/2025
+
+APIM : https://www.youtube.com/watch?v=K-tYU8GOUt0&t=2969s				- 01:28:34 
+
+web api url = https://ecommercesystemdesign.azurewebsites.net/   ( this is the url of web app (backend service))
+
+use https://git.epam.com/ to checkin your code
+
+https://my.visualstudio.com/subscriptions
+
+*Imp documentation:
+https://docs.google.com/document/d/1bBd3OnaqcCFE4OUgdzyftGM4BFP7uRx-m76Ad5BLPFc/edit?tab=t.0
+
+// We need to get 
+
+-------------------------------------------------------------------------------------------------------------------------
+# Date : 16/05/2025
+
+1. Create app service
+
+2. depoly the app
+
+
+app service 
+key-vault
+managed identity in azure
+
+
+managed identities : https://www.youtube.com/watch?v=sA_mXKy_dKU&t=1427s
+
+Azure Key Vault - https://www.youtube.com/watch?v=PgujSug1ZbI 
+
+
+Case Study for Monday : Publish your web app using Azure App service and integrate it to Key Vault with Managed Identities.
+Sample application attached. Display the secrets vai code
+
+
+project type : API porject
+
+
+Access Policy :
+
+rbac	
+vault access polity
+
+
+*Create a key-vault and add the secrets
+keys - For Authentication purpose (JWT token)
+
+
+53:00 - Imp for Managed Identity
+
+-------------------------------------------------------------------------------------------------------------------------
+
+
+# Date : 19/05/2025
+
+1. Azure Functions (Imp)
+
+-------------------------------------------------------------------------------------------------------------------------
+
+Date : 21/05/2025
+
+22:00 - video
+what is real usecase 
+
+
+cold start - Imp concept 
+20- min (cold start time)  disadvantage
+
+dedicated function app
+
+*case study :
+
+http trigger - access secrets
+
+timer - 3/5 min (add key in your key vault / blob storage / update cosmos db
+
+function.json - utilize external dependencies for function trigger
+
+Assignment :
+Q2- a.)Create a HTTP Trigger azure function utilize the keyvault connections (created in the last assignment). 
+b) Create a timer trigger do something with it.
+c) Read about the function.json and Utilize the function.json in the azure function
+d) Also read about the RBAC in depth.
+
+
+durable function : Azure Durable Functions are a powerful tool for building stateful, serverless workflows on Azure. 
+
+
+-------------------------------------------------------------------------------------------------------------------------
+
+Date : 27/05/2025
+
+*Azure Service Bus (Important topic)
+https://www.youtube.com/watch?v=Ns0Y16vq4Qs&list=PLi1fgfisigI6vAXqQM3aPc7fqfy4tJrG2&index=4
+
+read all tooltips, pub-sub model
+
+peak mode, receive mode
+
+create a receiver
+
+
+service bus trigger (queue) 
+
+
+send message
+
+print that message in queue
+
+-------------------------------------------------------------------------------------------------------------------------
+
+Date : 28/05/2025
+
+connection string : not use hardcoded
+
+reprocess the failed messages
+
+topic
+
+SQL filter
+
+
+case study
+real time project : 01 :06
+
+-------------------------------------------------------------------------------------------------------------------------
+
+Date : 05/06/2025
+
+*Azure Durable Functions
+
+-------------------------------------------------------------------------------------------------------------------------
+
+
+Date : 09/06/2025
+
+*Logic Apps
+
+
+youtube tutorials :
+https://www.youtube.com/watch?v=qM_nTRvO22A&list=PLU1w_BFZFd2p-ml-gnuMPpBtHt_VUeajq
+-------------------------------------------------------------------------------------------------------------------------
+
+Date : 10/06/2025
+
+*Application Insights
+
+Application Insights for ASP.NET Core applications - Azure Monitor | Microsoft Learn
+https://learn.microsoft.com/en-us/azure/azure-monitor/app/opentelemetry
+ 
+Kusto Query Language (KQL) overview - Kusto | Microsoft Learn
+https://learn.microsoft.com/en-us/kusto/query/?view=microsoft-fabric
+
+-------------------------------------------------------------------------------------------------------------------------
+
+Date : 12/06/2025
+
+*Azure Event Grid
+
+youtube tutorials : 
+https://www.youtube.com/watch?v=IsDGAUIegx4&list=PLU1w_BFZFd2r7t-LqFsLO2g7KXx9uCqul&index=1
+
+Attached ppt,  resources for event grid topics.
+ 
+Integration of MQTT Broker with azure event grid along with certificate generation  -  Publish and subscribe on an MQTT topic using portal - Azure Event Grid | Microsoft Learn
+ 
+Overview of MQTT Broker - MQTT (PubSub) broker' - Azure Event Grid | Microsoft Learn
+ 
+Using MQTTX message broker  in  C# - https://www.emqx.com/en/blog/connecting-to-serverless-mqtt-broker-with-mqttnet-in-csharp
+

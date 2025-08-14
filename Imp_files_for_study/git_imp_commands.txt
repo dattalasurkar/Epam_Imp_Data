@@ -1,0 +1,62 @@
+
+# Git Commands
+
+
+Basic Git Commands
+
+| Command | Description | Example |
+| :-- | :-- | :-- |
+| git init | Initializes a new Git repository in your project folder. | git init |
+| git clone | Clones a remote repository to your local machine. | git clone https://github.com/user/repo.git |
+| git status | Shows the status of files in the working directory and staging area. | git status |
+| git add | Adds files to the staging area. | git add file.txt (specific file) <br> git add . (all) |
+| git commit -m "<message>" | Saves changes in the repository with a descriptive commit message. | git commit -m "Add new feature" |
+| git log | Displays the commit history in reverse chronological order. | git log or git log --oneline |
+
+Branching and Merging
+
+| Command | Description | Example |
+| :-- | :-- | :-- |
+| git branch | Lists existing branches. Can also create a new branch. | git branch (list) <br> git branch feature (create) |
+| git checkout <branch> | Switches to a branch or restores files. | git checkout feature |
+| git switch <branch> | A simpler alternative to checkout for switching branches (available in newer Git). | git switch feature |
+| git merge <branch> | Merges the specified branch into the current branch. | git merge feature |
+| git branch -d <branch> | Deletes a branch locally (if it is fully merged). | git branch -d feature |
+
+
+Working with Remote Repositories
+
+| Command | Description | Example |
+| :-- | :-- | :-- |
+| git remote add origin <url> | Connects your local repository to a remote repository. | git remote add origin https://github.com/user/repo.git |
+| git pull <remote> <branch> | Fetches changes from a remote repository and merges them into your local branch. | git pull origin main |
+| git push <remote> <branch> | Pushes committed changes to a remote repository. | git push origin main |
+| git remote -v | Lists the remote connections for your repository. | git remote -v |
+
+Undoing Changes and Fixing Mistakes
+
+| Command | Description | Example |
+| :-- | :-- | :-- |
+| git reset <file> | Removes a file from the staging area (unstages it). | git reset file.txt |
+| git reset --hard <commit> | Resets your repository to a specific commit and discards all changes permanently. | git reset --hard <commit_hash> |
+| git reset --soft <commit> | Resets but keeps changes in the staging area for recommitting. | git reset --soft <commit_hash> |
+| git checkout -- <file> | Discards local changes to a file and restores it to the last committed state. | git checkout -- file.txt |
+| git revert <commit> | Creates a new commit to undo changes introduced by a specific commit. | git revert <commit_hash> |
+| git clean -f | Removes untracked files. | git clean -f |
+
+
+Viewing Changes
+
+| Command | Description | Example |
+| :-- | :-- | :-- |
+| git diff | Shows changes between the working directory, staging area, and commits. | git diff <br> git diff HEAD |
+| git show <commit> | Displays detailed information about a specific commit. | git show <commit_hash> |
+
+
+Important Logs and Configuration
+
+| Command | Description | Example |
+| :-- | :-- | :-- |
+| git log | Shows the history of commits. | git log |
+| git config --global user.name | Sets or displays the user name in configuration. | git config --global user.name "Alice" |
+| git config --global user.email | Sets or displays the user email in configuration. | git config --global user.email "alice@example.com" |

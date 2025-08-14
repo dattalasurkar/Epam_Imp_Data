@@ -1,0 +1,87 @@
+@Thomson Reuters
+
+#The MSBuild process for C++ projects involves a sequence of steps to transform source code into a final executable or library. Here's the short version:
+
+Project Parsing: MSBuild reads the .vcxproj file, along with imported property (.props) and target (.targets) files, to define build rules and configurations (e.g., Debug/Release, architectures like x86/x64).
+
+Property Evaluation: Build properties like include directories, preprocessor macros, compiler/linker flags, and output paths are resolved based on the specified configuration and platform.
+
+Dependency Resolution: MSBuild identifies dependencies, such as library references, include files, or project references.
+
+Compile Source Files: Source files are compiled into intermediate object files (.obj) using the specified compiler flags.
+
+Link Object Files: The compiled object files are linked together with the required libraries to create the final output (e.g., .exe, .dll, .lib).
+
+Post-Build Tasks: Any custom post-build steps (e.g., copying files, running scripts) are executed.
+
+Output Generation: The final output binaries (and debugging artifacts like .pdb files) are written to the designated OutputPath (e.g., Debug or Release folders).
+
+#MSBuild Architecture for C++ Projects
+MSBuild processes C++ projects using the following input files:
+
+.vcxproj:
+Specifies project configuration such as compiler flags, source files, linked libraries, etc.
+.sln (Solution File):
+Contains references to multiple .vcxproj files for multi-project solutions.
+.props or .targets files (Optional):
+Common properties or custom build targets reused across projects.
+MSBuild traverses these files and processes tasks and targets in a consistent sequence.
+
+
+----------------------------------------------------------------------------------------------------------
+
+
+# MFC important comcepts
+
+1. Modal Dialog Example
+	A modal dialog prevents interaction with the parent window until the dialog is dismissed.
+	
+	CMyModalDialog dlg;
+
+    // Display the dialog as a modal dialog
+    if (dlg.DoModal() == IDOK)
+    {
+        // Handle OK button click (when dialog is dismissed via OK)
+        AfxMessageBox(_T("OK button pressed."));
+    }
+	
+2. Modeless Dialog Example
+	A modeless dialog allows interaction with the parent window while the dialog is open.
+	
+	pModelessDialog->Create(IDD_MY_MODELESS_DIALOG, this);
+    pModelessDialog->ShowWindow(SW_SHOW);
+	
+----------------------------------------------------------------------------------------------------------
+
+#To migrate your C++ project with NuGet packages to Git, you can follow these steps:
+
+1) Initialize a Git repository:
+
+2) Create a .gitignore file:
+
+3) Stage and commit your project files:
+
+4) Create a packages.config file (if not already present):
+	
+	When you build the project for the first time, NuGet will automatically download and install the packages specified in the packages.config file,
+
+5) Restore NuGet packages:
+
+	'nuget restore' to restore the NuGet packages 
+	
+6) Build your project:
+
+7) Test your application:
+
+8) Push to a remote Git repository (optional):
+
+
+------------------------------------------------------------------------------------------------------------
+
+#SQL self join
+
+To find the name of each employee along with the name of their manager, you can use a self join query like this:
+
+SELECT e1.Name AS EmployeeName, e2.Name AS ManagerName
+FROM employees e1
+LEFT JOIN employees e2 ON e1.ManagerID = e2.ID;
